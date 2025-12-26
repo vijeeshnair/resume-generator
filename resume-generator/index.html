@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-alt"></i> Resume Generator</h1>
+            <p class="subtitle">Create your professional resume in minutes</p>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2><i class="fas fa-edit"></i> Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+                        <input type="tel" id="phone" placeholder="+1 (123) 456-7890" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <input type="text" id="location" placeholder="City, Country" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-title"><i class="fas fa-briefcase"></i> Job Title</label>
+                        <input type="text" id="job-title" placeholder="e.g., Full Stack Developer" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="summary"><i class="fas fa-file-signature"></i> Professional Summary</label>
+                    <textarea id="summary" placeholder="Brief summary of your professional background..." rows="4"></textarea>
+                </div>
+
+                <h2><i class="fas fa-code"></i> Skills</h2>
+                <div class="form-group">
+                    <label for="skills-input">Add Skills (comma separated)</label>
+                    <div class="skills-input-container">
+                        <input type="text" id="skills-input" placeholder="e.g., Python, JavaScript, HTML, CSS">
+                        <button type="button" id="add-skill" class="btn-secondary">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div id="skills-container" class="skills-container"></div>
+                </div>
+
+                <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                <div id="experience-container">
+                    <div class="experience-item">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Job Title</label>
+                                <input type="text" class="exp-title" placeholder="Senior Developer">
+                            </div>
+                            <div class="form-group">
+                                <label>Company</label>
+                                <input type="text" class="exp-company" placeholder="Tech Company Inc.">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="text" class="exp-start" placeholder="Jan 2020">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="text" class="exp-end" placeholder="Present">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="exp-desc" placeholder="Describe your responsibilities and achievements..." rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="add-experience" class="btn-secondary">
+                    <i class="fas fa-plus"></i> Add Another Experience
+                </button>
+
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div id="education-container">
+                    <div class="education-item">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Degree</label>
+                                <input type="text" class="edu-degree" placeholder="Bachelor of Science">
+                            </div>
+                            <div class="form-group">
+                                <label>Field of Study</label>
+                                <input type="text" class="edu-field" placeholder="Computer Science">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Institution</label>
+                                <input type="text" class="edu-school" placeholder="University Name">
+                            </div>
+                            <div class="form-group">
+                                <label>Graduation Year</label>
+                                <input type="text" class="edu-year" placeholder="2020">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="add-education" class="btn-secondary">
+                    <i class="fas fa-plus"></i> Add Another Education
+                </button>
+
+                <div class="form-actions">
+                    <button id="generate-resume" class="btn-primary">
+                        <i class="fas fa-eye"></i> Generate Resume Preview
+                    </button>
+                    <button id="reset-form" class="btn-secondary">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-header">
+                    <h2><i class="fas fa-file-pdf"></i> Resume Preview</h2>
+                    <button id="download-pdf" class="btn-primary" disabled>
+                        <i class="fas fa-download"></i> Download as PDF
+                    </button>
+                </div>
+                
+                <div id="resume-preview" class="resume-preview">
+                    <div class="resume-template">
+                        <div class="resume-header">
+                            <h1 class="resume-name">Your Name</h1>
+                            <p class="resume-title">Your Job Title</p>
+                            <div class="contact-info">
+                                <p><i class="fas fa-envelope"></i> email@example.com</p>
+                                <p><i class="fas fa-phone"></i> +1 (123) 456-7890</p>
+                                <p><i class="fas fa-map-marker-alt"></i> City, Country</p>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-file-signature"></i> Professional Summary</h2>
+                            <p class="summary-text">Your professional summary will appear here.</p>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-code"></i> Skills</h2>
+                            <div class="skills-list">
+                                <span class="skill-tag">HTML</span>
+                                <span class="skill-tag">CSS</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">Python</span>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                            <div class="experience-item">
+                                <h3>Job Title</h3>
+                                <p class="company">Company Name | Start Date - End Date</p>
+                                <p class="experience-description">Description of responsibilities and achievements.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="resume-section">
+                            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                            <div class="education-item">
+                                <h3>Degree in Field of Study</h3>
+                                <p class="school">Institution Name | Graduation Year</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-actions">
+                    <button id="print-resume" class="btn-secondary" disabled>
+                        <i class="fas fa-print"></i> Print Resume
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Resume Generator &copy; 2024 | Made with pure HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="pdf-export.js"></script>
+</body>
+</html>
